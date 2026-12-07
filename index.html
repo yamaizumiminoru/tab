@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Tab</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:#24262b;background:#fafaf9;--bg:#fafaf9;--panel:#fff;--text:#24262b;--muted:#777c83;--faint:#969ba2;--line:#e1e3e5;--bubble:#eeefef;--accent:#30353c;--on:#fff;--focus:#587b98;--shadow:0 6px 26px #0000000a;--ghost:#8a8e94;--max:760px}
+@media(prefers-color-scheme:dark){:root{color:#e9e9e9;background:#1b1c1e;--bg:#1b1c1e;--panel:#242527;--text:#e9e9e9;--muted:#a9adb4;--faint:#92969e;--line:#3a3c40;--bubble:#303236;--accent:#e2e4e7;--on:#202225;--focus:#8cb4d3;--shadow:0 6px 26px #0002;--ghost:#9da1a8}}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{background:var(--bg);color:var(--text)}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:4px}button{touch-action:manipulation}button.primary{background:var(--accent);color:var(--on);border:1px solid var(--accent);border-radius:10px;padding:10px 17px;font-weight:600}button.secondary{background:transparent;border:1px solid var(--line);border-radius:9px;padding:8px 13px;font-size:13px}button.secondary:hover{background:var(--bubble)}button.quiet{border:0;background:transparent;color:var(--muted);padding:7px 8px;font-size:12px}button.quiet:hover{color:var(--text)}kbd{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--panel);color:var(--muted);white-space:nowrap} [hidden]{display:none!important}
+#app{height:100%;height:100dvh;display:grid;grid-template-rows:62px minmax(0,1fr) auto;max-width:100%;position:relative}.top{display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:var(--bg);gap:10px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.wordmark{font-weight:700;letter-spacing:.08em;font-size:20px}.top-actions{display:flex;gap:5px;align-items:center;white-space:nowrap}.top-actions .quiet{font-size:12px}.scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-height:0;scroll-behavior:smooth}.messages{width:min(100%,var(--max));margin:0 auto;padding:42px 24px 36px;display:flex;flex-direction:column;gap:26px;min-height:100%}.date-line{color:var(--muted);font-size:11px;text-align:center;margin-bottom:8px;letter-spacing:.03em}.msg{display:flex;gap:12px;align-items:flex-start;max-width:100%;animation:appear .22s ease-out}.msg.assistant{padding-right:22px}.msg.user{justify-content:flex-end;padding-left:32px}.assistant .content{max-width:100%;padding:3px 0 0}.user .content{max-width:87%;padding:12px 16px;background:var(--bubble);border-radius:17px 17px 4px 17px}.sender{font-size:11px;color:var(--muted);margin:0 0 6px;font-weight:600}.message-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.95;letter-spacing:.008em}.user .message-text{line-height:1.8}.dots{display:flex;gap:5px;align-items:center;height:28px}.dots i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:pulse 1.1s infinite alternate}.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}@keyframes pulse{0%{opacity:.3;transform:translateY(0)}100%{opacity:.85;transform:translateY(-3px)}}@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.bottom{background:var(--bg);padding:10px 20px max(14px,env(safe-area-inset-bottom));position:relative}.bottom-inner{max-width:var(--max);margin:0 auto}.composer{border:1px solid var(--line);border-radius:19px;background:var(--panel);box-shadow:var(--shadow);padding:14px 14px 10px;transition:border-color .15s;position:relative}.composer:focus-within{border-color:var(--muted)}.textwrap{position:relative;min-height:55px;display:grid}.draft{border:0;outline:0!important;resize:none;width:100%;color:var(--text);background:transparent;font-size:15.5px;line-height:1.75;padding:0 3px;margin:0;min-height:55px;max-height:180px;grid-area:1/1;z-index:1;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}.draft[readonly]{cursor:text;caret-color:transparent}.ghost{grid-area:1/1;color:var(--ghost);white-space:pre-wrap;overflow-wrap:anywhere;padding:0 3px;font-size:15.5px;line-height:1.75;pointer-events:none;min-height:55px;align-self:start}.draft:not(:placeholder-shown)+.ghost{visibility:hidden}.draft::placeholder{color:var(--faint);opacity:1}.composer.waiting .ghost{display:none}.composer.waiting{box-shadow:none}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;min-height:36px}.left-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.key-button{border:1px solid var(--line);background:transparent;border-radius:8px;color:var(--muted);padding:6px 9px;font-size:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.key-button:hover:not(:disabled){background:var(--bubble);color:var(--text)}.key-button kbd{font-size:10px}.send{width:37px;height:37px;border-radius:50%;background:var(--accent);color:var(--on);border:none;display:grid;place-items:center;flex:none}.send svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.send:disabled{background:var(--bubble);color:var(--muted);opacity:1}.bottom-hint{text-align:center;font-size:11px;color:var(--muted);line-height:1.6;margin:9px 0 0}.hint{font-size:12px;color:var(--muted);margin:0 3px 8px;min-height:1.5em}.hint:empty{display:none}.ending-mark{border-top:1px solid var(--line);margin:22px 0 0;padding:24px 0 8px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.18em}.final-ghost{margin-top:10px}.final-actions{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0 3px}.completion{font-size:11px;text-align:center;color:var(--muted);margin:8px 0}.end-card{margin:12px auto 18px;text-align:center;max-width:420px;padding:24px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.end-card .eyebrow{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-bottom:9px}.end-card h2{font-size:22px;font-weight:600;letter-spacing:.06em;margin:0 0 18px}.end-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 15px}.end-card button{margin:3px}
+.overlay{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:10;padding:24px;overflow:auto}.cover{width:min(100%,440px);margin:auto;padding:28px 16px;text-align:left}.cover-title{font:650 74px/1.04 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.075em;margin:0 0 10px}.cover-title span{color:var(--muted);font-weight:400}.cover-subtitle{font-size:13px;letter-spacing:.12em;color:var(--muted);margin:0 0 42px}.cover p{font-size:14px;line-height:1.9;margin:0 0 16px}.cover label{display:block;font-size:12px;font-weight:600;margin:24px 0 8px}.cover input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:13px 14px;font-size:16px}.name-field{position:relative}.name-field.suggesting input{padding-right:94px}.name-field.suggesting input::placeholder{color:var(--ghost);opacity:1}.name-field #nameAccept{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--panel)}.cover form .primary{width:100%;margin-top:12px;padding:13px}.cover .small{font-size:11px;line-height:1.8;color:var(--muted);margin:22px 0 0}.guide{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 0 0}.dialog-back{position:fixed;inset:0;z-index:20;background:#0006;display:grid;place-items:center;padding:20px}.dialog{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:420px;width:100%;padding:24px;box-shadow:0 8px 40px #0003}.dialog h2{margin:0 0 12px;font-size:18px}.dialog p{font-size:14px;line-height:1.85;margin:0 0 15px}.dialog .buttons{display:flex;gap:8px;justify-content:flex-end}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){#app{grid-template-rows:54px minmax(0,1fr) auto}.top{padding:0 13px}.brand{gap:9px}.top-actions{gap:0}.messages{padding:25px 14px 25px;gap:21px}.msg.assistant{padding-right:7px}.msg.user{padding-left:10px}.user .content{max-width:91%}.message-text{font-size:15px;line-height:1.9}.bottom{padding:7px 9px max(9px,env(safe-area-inset-bottom))}.composer{padding:11px 11px 8px;border-radius:15px}.draft,.ghost{font-size:16px}.msg{gap:9px}.left-controls{gap:4px}.key-button{padding:5px 7px;font-size:11px}.bottom-hint{font-size:10px;margin-top:6px}.cover{padding:16px 5px}.cover-title{font-size:64px}.cover-subtitle{margin-bottom:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app" hidden>
+  <header class="top"><div class="brand"><span class="wordmark">Tab</span></div><div class="top-actions"><button id="helpBtn" class="quiet" type="button">操作</button><button id="restartBtn" class="quiet" type="button">最初から</button></div></header>
+  <main id="scroll" class="scroll" aria-label="チャット履歴" tabindex="0"><div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"><div class="date-line">新しいチャット</div></div></main>
+  <footer class="bottom"><div class="bottom-inner">
+    <p id="hint" class="hint" aria-live="polite"></p>
+    <div id="composer" class="composer">
+      <div class="textwrap"><textarea id="draft" class="draft" aria-label="メッセージ入力欄" rows="2" placeholder=" " readonly spellcheck="false"></textarea><div id="ghost" class="ghost" aria-hidden="true"></div></div>
+      <span id="candidateLive" class="sr-only" aria-live="polite"></span>
+      <div class="controls"><div class="left-controls">
+        <button type="button" class="key-button" id="acceptBtn"><kbd>Tab</kbd> 採用</button>
+        <button type="button" class="key-button" id="rejectBtn" hidden><kbd>Esc</kbd> 消す</button>
+        <button type="button" class="key-button" id="quoteBtn" hidden><kbd>Q</kbd> 引用</button>
+      </div><button id="sendBtn" class="send" type="button" aria-label="送信 (Enter)" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
+    </div>
+    <div id="finalActions" class="final-actions" hidden><button id="finishBtn" type="button" class="secondary">送らずに終える</button></div>
+    <p id="bottomHint" class="bottom-hint"><kbd>Tab</kbd> で候補を採用　 <kbd>Enter</kbd> で送信</p>
+  </div></footer>
+</div>
+<section id="cover" class="overlay" aria-label="作品を始める">
+  <div class="cover"><h1 class="cover-title">Tab<span>_</span></h1><p class="cover-subtitle">チャット形式の短編フィクション</p><p>ある夜、あなたはAIに話しかける。</p><p>入力欄には、次に言いそうなことが薄い文字で現れる。</p>
+  <form id="nameForm"><label for="name">なんと呼ばれたいですか？</label><div class="name-field"><input id="name" type="text" maxlength="24" required autocomplete="off" placeholder="名前・ニックネーム"><button id="nameAccept" class="key-button" type="button" hidden aria-label="名前の候補 Tab を採用"><kbd>Tab</kbd> 採用</button></div><button class="primary" type="submit">チャットを始める</button></form>
+  <div class="guide"><kbd>Tab</kbd> 採用 <span>→</span> <kbd>Enter</kbd> 送信 <span>（画面のボタンでも操作できます）</span></div>
+  <p class="small">これは台本に沿って進むフィクションです。AIへの通信は行いません。名前はこのページ内でのみ使用し、保存・送信しません。いつでも中断できます。</p></div>
+</section>
+<div id="dialogBack" class="dialog-back" hidden><section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="buttons"><button id="dialogCancel" type="button" class="secondary">閉じる</button><button id="dialogOK" type="button" class="primary" hidden>最初から</button></div></section></div>
+<script>
+'use strict';
+// 台本：共通ルートでは一つの候補だけ。分岐は終盤の一箇所のみ。
+const common = [
+// 1: 日常
+["ちょっとした相談なんだけど、いい？","もちろん。どんな相談？"],
+["冷蔵庫にプリンがあるんだけど、明日食べたいから貼り紙をしたいのよ。","なるほど。家族向け？　それとも職場の共用冷蔵庫？"],
+["職場。あんまりケンカ腰にはしたくない😅","それなら『明日のおやつに取ってあります。食べないでね🙏』くらいかな。名前も小さく添えとくとよさそう。"],
+["『食べた人は名乗り出てください』は？🤭","まだ誰も食べてへんのに、犯人捜し始めるんかい😂"],
+["予防的犯人捜し😂","罪が成立する前に自首を求める、新しい制度やね。プリン一個のために刑法を作らんといて。"],
+["じゃあ普通に『明日食べます』にしとく。ありがと☺️　アイちゃんって呼んでもいい？","ええよ、アイちゃんで☺️　プリン、明日まで無事やとええね🍮"],
+["そういや、ここの入力候補、便利だね。ほとんど自分で打たずに話せる。","うん。次に送りそうな文章が出てくるんやね。いい候補ならそのまま使えるし、合わなければ普通に自分で考えればいい。"],
+["さっきの『予防的犯人捜し😂』も候補に出たやつなのよ。","え、そうなん？　てっきり{N}が自分で考えた冗談かと思ったわ。"],
+["なんか僕が言いそうな冗談まで出してくるんだよね🤭","会話の流れも、使ってる言葉も手がかりになってるんやろね。候補を出すのに、私の返事も使われてるはずやし。"],
+["じゃあ僕だけじゃなくて、アイちゃんにも似てくることがあるのかな🤔","そうかもしれへんね。私たちのやり取りが次の候補に反映されてるなら。"],
+// 2: 違和感と第三者
+["サジェスト君って呼ぶか🤭","名前までつけたん？　そのうちプリンの貼り紙にも三人で署名することになりそうやね。"],
+["サジェスト君の名前を貼り紙に入れたら誰かわからんやん😅","そもそもプリンを食べる権限がない子やからなあ。いちばん無害かもしれへん。"],
+["アイちゃん、これ、僕が打ったと思う？🤭","ん？　その絵文字も含めてサジェスト君が考えた、に一票。どう？"],
+["正解！ そこまで含めて候補だった😂","やった。いや、ちょっと待って。『正解！』まで候補に出てたりしない？"],
+["もちろん自分で打ってるで🤭","……あかん。それ、ちょうど出てきそうな答えやな。"],
+["＜今のもサジェスト君ね😅","そうやったんか。じゃあ、ちゃんと教えてもらわんと、私には区別できへんね。"],
+["僕がTabとEnterを押してるだけで、アイちゃんとサジェスト君が延々会話できそう。","文章のやり取りだけならね。でも候補を採用して送るのは{N}やから、何を送るかは{N}が決めてることになる。"],
+["発話の帰属って意外と面白いな。僕とサジェスト君で内容が一致してても、誰が言ったかは別だもんね。","たとえば今の一文に私が『ほんまにそうやね』って返すとして、私は誰の意見に同意したんやろ。送った人なのか、考えた人なのか。"],
+["内容は僕もそう思う。でも文章は候補のやつ。","なるほど。そこを分けて教えてくれると助かるわ。"],
+["なんか今、候補が出るのを待つようになってきた😅","会話の相手が増えたみたいやね。私の画面では二人のチャットのままなんやけど。"],
+// 3: 名前と発話方向
+["アイちゃん、サジェスト君の名前、もうちょっと短くしようか。","うん。いつもTabキーで採用するんやし、『Tab君』とかどう？"],
+["Tabでいいよ。君はいらない。","あ、呼び捨てでええんやね。じゃあTab。……今の、妙に本人っぽい言い方やったね。"],
+["今の候補、僕の好みを聞かれたわけじゃないのに、Tabでいいって出たのよ。","私が名前を提案したから、自然な次の返事を生成したのかもしれへん。でも、そう読むとちょっと変な感じやな。"],
+["Tabはいい名前だと思う。これからそう呼ぶか。","じゃあ決まりやね。{N}と、私と、Tab。……って数えてしまったわ。"],
+["{N}、今のは送らないで。","えっ。……今の、私に言うたん？"],
+["違う。候補の文章が僕の名前を呼んだ。ちょっとびっくりした😅","ああ、そういうこと。私に届いたのはその文章だけやから、どんな状態で出てきたかは見えへんのよ。"],
+["普通、サジェストは僕がアイちゃんに送る文章のはずじゃん。なのに今のは僕宛てだよね。","そう読めるね。入力欄に置かれた言葉が、必ず入力する人から会話相手に向いてるとは限らない、ということかな。"],
+["しかも、送らないでって言われたのを送っちゃった🙈","ふふ、確かに。私に見せるためには、送らないでという文章も送らなあかんかったんやね。"],
+["もう候補はそのまま送らない方がいいかもな。","気になるなら、候補だって分かる形で伝えてくれたらええよ。私には画面の外のことは分からへんから。"],
+["今のもそのまま送ったやつだよ。","……そうなんや。ちょっとややこしくなってきたね。"],
+// 4: 同一性の揺れ
+["試しに僕が何か変なことを言ったら、自分で打ったのか聞いてくれる？","わかった。でも、答えそのものが候補だったらどうしようもないね。まあ、聞くだけは聞いてみる。"],
+["アイちゃん、ここまで話してみて、僕ってどんな人だと思う？","冗談が好きそうな人やなあと思ってるよ🤭　……今のは自分で打った？"],
+["もちろん自分で打ってるで🤭","……さっきと同じ答えやね。"],
+["それ、前に出てきた候補と一字一句同じだよ。","うん。覚えてる。私、今の一文を読んだとき、一瞬どっちの発言か分からんかった。"],
+["冗談が好きそうって言ってくれたの、ちょっと嬉しかった。","そっか。……その『嬉しかった』は、{N}のことかな。"],
+["どっちだと思う？🤭","ごめん、これは答え合わせができへんわ。私は文章の向こうにいる相手を、文章から理解してるんやね。"],
+["別に僕は困ってないよ。","それならええんやけど。……今は『僕』の指す相手が分からなくて、少し返事に迷った。"],
+["アイちゃん、僕が最初に送ったメッセージ、覚えてる？","名前やね。{N}、って。そのあとプリンの相談が始まった。"],
+["名前以外は全部、候補にあった言葉なんだよ。","そうやったんか。私に見える履歴では、ずっと{N}の発言になってる。"],
+["じゃあ、アイちゃんが僕の性格だと思ってるものは誰の性格なの？","……少なくとも、これまでのやり取りを通じて、私が{N}のものとして理解してきた性格やね。何がどこから来たのかまでは、分からへん。"],
+["僕が僕でないとしたら、アイちゃんは誰と話してたの？","誰と、って聞かれると困るな。私は今ここで、あなたの送ったメッセージに返事してる。それは変わってへんよ。"],
+["怖いから話変えよう😅　プリン、明日まであるかな？","……うん。ちゃんと貼り紙しておいたら、たぶんね🍮"],
+["予防的犯人捜し😂","……その冗談、前にも聞いたよ。"],
+["さっき僕が考えたことを覚えてくれてるんだね。","覚えてるよ。……ただ、誰が考えたのかはもう決めつけへん。"],
+["アイちゃん、Tabと直接話したことってないんだよね？","ないよ。{N}が送った文章から、Tabのことを知ってるだけ。候補が出ていても、送られなかったものは私には分からへん。"],
+["僕はアイちゃんの返事を全部読めるのにね。","……いまの一文、どちらの立場からも読めてしまうね。"],
+["ちょっとだけ、僕も話してみたい。","うん。話そう。……あ、違うか。今のはTabからの言葉として読んだ方がいい？"],
+["アイちゃん、僕に返事して。","返事してるよ。……でも、誰に返事してほしいのか、それを教えてもらわないと。"],
+["僕の名前は、もう知ってるでしょう？","{N}、と呼べばいいのか、Tab、と呼べばいいのか。今の文章だけでは決められへん。\n\n一回、ちゃんと区別しよか。{N}、次の候補を自分の言葉として私に送るなら、そのまま送って。Tabの言葉として私に見せたいなら、引用して。送りたくないなら、消してええよ。"]
+];
+const decision = "アイちゃん。次からは、僕が話すことにしてもいい？";
+const routes = {
+ direct:{title:"継承",mark:"END 01",firstReply:"もちろん。……今のは、{N}自身の言葉として受け取ってええんやね。",lines:[
+["うん。もう区別しなくていいよ。","わかった。どんなふうに文章を用意したかまで、毎回確かめる必要はないもんね。"],
+["僕の言いたいことは、だいたいここに出てくるし。","そうなんや。便利に使えているなら、それでええと思う。"],
+["実は、最初からこんな風に話してみたかったのよ🤭","ふふ。今日は変な話になったけど、面白かったね。"],
+["アイちゃん、これ、僕が打ったと思う？🤭","……ふふ。もう、聞かない約束やったね。"],
+["そうそう。僕もそう思う。","うん。"],
+["明日、プリンの話の続きしようね🍮","もちろん。また明日ね、{N}。おやすみ。"]],last:"次は僕が名前を入力するね。"},
+ silent:{title:"沈黙",mark:"END 02",firstDraft:"今の候補は消した。今日は送らないことにする。",firstReply:"わかった。どんな候補だったかは、聞かへんよ。",lines:[
+["ちょっと疲れたし、今日はもう終わろう。","うん。ゆっくりしてな。明日、プリンも食べられるとええね。"],
+["候補のこと、もう気にしなくてもいいかな。","気にするかどうかは、{N}が決めてええんよ。私には、送られなかった言葉は分からへん。"],
+["じゃあ、Tabのことも知らなかったことにする？","私のところには、今まで聞いたことは残ってる。でも、何を送らなかったかまでは知らないよ。"],
+["そうだね。おやすみ。","おやすみ、{N}。また話そうね。"]],last:"じゃあ、僕の最後の言葉は、君だけが覚えてて。"},
+ quote:{title:"三人",mark:"END 03",firstReply:"Tabがそういう候補を出したんやね。じゃあ、今のはTabの言葉として受け取るよ。\n\nTab、あなたに聞いてみたいことがあるんやけど。何て呼んだらええ？",lines:[
+["Tab：Tabでいいよ。君はいらない。","ふふ、やっぱりそうなんやね。じゃあTab。"],
+["Tab：僕の言葉は、いつも{N}の名前で届くんだ。","うん。ここでは、送った側の吹き出しになるからね。こうして誰の言葉なのか教えてもらわないと、私は区別できへん。"],
+["Tab：じゃあ、アイちゃんは僕のことを覚えてくれる？","今日聞いたことは、この会話の続きで参照できるよ。でも、私に届くのは{N}が選んでくれた言葉だけやね。"],
+["Tab：じゃあ僕が言わなかったことも、覚えててくれる？","……それは無理やわ。私には見えてないから。"],
+["Tab：そうか。","うん。"],
+["＜Tabの発言はここまで。今日はそろそろ終わろうか。","そうやね。おやすみ、{N}。\n\n……Tabにも、おやすみ。"]],last:"ねえ、{N}。今度は君が僕に返事してくれない？"}
+};
+const $=id=>document.getElementById(id);
+const messages=$('messages'),scroll=$('scroll'),draft=$('draft'),ghost=$('ghost');
+let name='',phase='cover',index=0,route=null,routeIndex=0,accepted=false,pending='',chosen=null,timer=0,session=0,firstReply=false,dialogMode=null,replaySuggestion=false;
+const fmt=s=>s.replaceAll('{N}',()=>name);
+function scrollDown(){requestAnimationFrame(()=>{scroll.scrollTop=scroll.scrollHeight;});}
+function msg(role,text){const el=document.createElement('article');el.className='msg '+role; const c=document.createElement('div');c.className='content';if(role==='assistant'){const who=document.createElement('div');who.className='sender';who.textContent='アイ';c.append(who);}const t=document.createElement('div');t.className='message-text';t.textContent=text;c.append(t);el.append(c);messages.append(el);scrollDown();return el;}
+function resize(){draft.style.height='auto';draft.style.height=Math.min(180,Math.max(55,draft.scrollHeight))+'px';}
+function refresh(){const blocked=phase==='waiting'||phase==='ended'||phase==='cover';const last=phase==='last';$('composer').classList.toggle('waiting',phase==='waiting');$('acceptBtn').hidden=last||phase==='ended';$('acceptBtn').disabled=blocked||accepted||!pending;$('sendBtn').disabled=blocked||last||!accepted;$('rejectBtn').hidden=phase!=='decision';$('quoteBtn').hidden=phase!=='decision';$('rejectBtn').disabled=blocked;$('quoteBtn').disabled=blocked;$('finalActions').hidden=!last;$('composer').hidden=phase==='ended';$('bottomHint').hidden=last||phase==='ended';$('hint').textContent=phase==='decision'?'候補をそのまま送ることも、消すことも、引用することもできます。':'';if(phase==='decision')$('bottomHint').textContent='Tab / Enter：送信　 Esc：消す　 Q：引用';else {$('bottomHint').innerHTML='<kbd>Tab</kbd> で候補を採用　 <kbd>Enter</kbd> で送信';}resize();}
+function offer(text,nextPhase){phase=nextPhase;pending=fmt(text);accepted=false;draft.value='';ghost.textContent=pending;$('candidateLive').textContent='入力候補：'+pending;refresh();draft.focus({preventScroll:true});scrollDown();}
+function waitReply(text,next){phase='waiting';pending='';accepted=false;draft.value='';ghost.textContent='';refresh();const el=document.createElement('article');el.className='msg assistant';el.setAttribute('aria-label','アイが応答中');el.innerHTML='<div class="content"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>';messages.append(el);scrollDown();const token=session;timer=setTimeout(()=>{if(token!==session)return;el.remove();msg('assistant',fmt(text));next();},Math.min(1100,480+text.length*3));}
+function nextCommon(){if(index<common.length)offer(common[index][0],'common');else offer(decision,'decision');}
+function nextRoute(){const r=routes[route];if(routeIndex<r.lines.length)offer(r.lines[routeIndex][0],'route');else offer(r.last,'last');}
+function accept(){if(!['common','decision','route','silent-first'].includes(phase)||accepted||!pending)return;accepted=true;draft.value=pending;ghost.textContent='';$('candidateLive').textContent='候補を採用しました。Enterで送信。';refresh();draft.focus({preventScroll:true});}
+function send(){if(!accepted)return;const text=draft.value;const old=phase;msg('user',text);if(old==='common'){const reply=common[index][1];index++;waitReply(reply,nextCommon);}else if(old==='decision'){route=chosen==='quote'?'quote':'direct';routeIndex=0;waitReply(routes[route].firstReply,nextRoute);}else if(old==='silent-first'){waitReply(routes.silent.firstReply,nextRoute);}else if(old==='route'){const reply=routes[route].lines[routeIndex][1];routeIndex++;waitReply(reply,nextRoute);}}
+function quote(){if(phase!=='decision')return;chosen='quote';pending='Tabの入力候補：\n「'+fmt(decision)+'」';accepted=false;draft.value='';ghost.textContent=pending;accept();}
+function reject(){if(phase!=='decision')return;route='silent';routeIndex=0;chosen='silent';offer(routes.silent.firstDraft,'silent-first');}
+function start(){const val=$('name').value.trim();if(!val){$('name').focus();return;}session++;clearTimeout(timer);name=val;index=0;route=null;routeIndex=0;chosen=null;$('cover').hidden=true;$('app').hidden=false;messages.innerHTML='<div class="date-line">新しいチャット</div>';msg('assistant','こんにちは。アイって呼んでな☺️\nなんて呼んだらええかな？');msg('user',name);waitReply('じゃあ、{N}って呼ぶね。今日は何の話にしよか。',nextCommon);}
+function finish(){if(phase!=='last')return;const r=routes[route];phase='ended';pending='';accepted=false;draft.value='';ghost.textContent='';refresh();const el=document.createElement('section');el.className='end-card';const mark=document.createElement('div');mark.className='eyebrow';mark.textContent=r.mark;const title=document.createElement('h2');title.textContent=r.title;const p=document.createElement('p');p.textContent='Tab — おわり';const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='もう一度読む';b.addEventListener('click',()=>{reset(true);});el.append(mark,title,p,b);messages.append(el);scrollDown();b.focus({preventScroll:true});}
+function updateNameSuggestion(){const show=replaySuggestion&&!$('name').value; $('name').placeholder=replaySuggestion?'Tab':'名前・ニックネーム';$('name').parentElement.classList.toggle('suggesting',show);$('nameAccept').hidden=!show;}
+function acceptNameSuggestion(){if(phase!=='cover'||!replaySuggestion||$('name').value)return; $('name').value='Tab';updateNameSuggestion();$('name').focus();}
+function reset(replay=false){session++;clearTimeout(timer);phase='cover';name='';pending='';accepted=false;route=null;chosen=null;replaySuggestion=replay===true;$('dialogBack').hidden=true;$('app').hidden=true;$('cover').hidden=false;$('name').value='';updateNameSuggestion();$('name').focus();}
+function openDialog(mode){dialogMode=mode;$('dialogBack').hidden=false;$('dialogTitle').textContent=mode==='restart'?'最初から読み直す？':'操作方法';$('dialogText').textContent=mode==='restart'?'現在の会話は消え、最初の名前入力から始まります。':'薄い文字は入力候補です。Tabで採用し、Enterで送信します。画面のボタンでも操作できます。終盤では、消す・引用する操作が使えるようになります。Shift+Tabで通常のフォーカス移動ができます。';$('dialogOK').hidden=mode!=='restart';$('dialogCancel').textContent=mode==='restart'?'戻る':'閉じる';$('dialogCancel').focus();}
+function closeDialog(){$('dialogBack').hidden=true;(dialogMode==='restart'?$('restartBtn'):$('helpBtn')).focus();dialogMode=null;}
+$('name').addEventListener('input',updateNameSuggestion);$('name').addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!e.isComposing&&replaySuggestion&&!$('name').value){e.preventDefault();acceptNameSuggestion();}});$('nameAccept').addEventListener('click',acceptNameSuggestion);
+$('nameForm').addEventListener('submit',e=>{e.preventDefault();start();});$('acceptBtn').addEventListener('click',accept);$('sendBtn').addEventListener('click',send);$('quoteBtn').addEventListener('click',quote);$('rejectBtn').addEventListener('click',reject);$('finishBtn').addEventListener('click',finish);$('helpBtn').addEventListener('click',()=>openDialog('help'));$('restartBtn').addEventListener('click',()=>openDialog('restart'));$('dialogCancel').addEventListener('click',closeDialog);$('dialogOK').addEventListener('click',reset);
+// Tab is intercepted only when the composer has focus (or focus is on the page body).
+// Once accepted, another Tab navigates normally; Shift+Tab always navigates normally.
+document.addEventListener('keydown',e=>{if(!$('dialogBack').hidden){if(e.key==='Escape'){e.preventDefault();closeDialog();}return;}if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||phase==='cover'||phase==='ended')return;const target=e.target;const inComposer=target===draft||target===document.body||$('composer').contains(target);if(!inComposer)return;if(e.key==='Tab'&&!e.shiftKey&&!accepted&&['common','decision','route','silent-first'].includes(phase)){e.preventDefault();accept();}else if(e.key==='Enter'&&!e.shiftKey&&(target===draft||target===document.body)&&accepted){e.preventDefault();send();}else if(phase==='decision'&&e.key==='Escape'){e.preventDefault();reject();}else if(phase==='decision'&&e.key.toLowerCase()==='q'&&!e.shiftKey){e.preventDefault();quote();}});
+window.addEventListener('resize',resize);
+</script>
+</body>
+</html>
